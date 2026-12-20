@@ -195,10 +195,6 @@ async function init() {
     .getElementById('btn-taken')
     .addEventListener('click', run(() => story.watchTaken()));
 
-  // The detonation sends them home: once the intro is over (and the globe is
-  // ready), start the return without waiting for a button press.
-  introDone.then(run(() => story.returnHome()));
-
   // Persistent zoom/rotate controls, available in every section of the app.
   mountCameraControls(viewer);
 
@@ -214,7 +210,7 @@ async function init() {
 }
 
 // Splash is interactive immediately; Cesium keeps loading underneath it.
-const introDone = runIntro();
+runIntro();
 
 init().catch((err) => {
   console.error('[return-them-home] init failed:', err);
