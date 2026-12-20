@@ -5,7 +5,10 @@
 
 const BASE = import.meta.env.BASE_URL;
 
+// Resolves when the splash/video is gone, so the app can start the return.
 export function runIntro() {
+  let revealed;
+  const done$ = new Promise((r) => (revealed = r));
   const splash = document.getElementById('splash');
   const video = document.getElementById('intro-video');
   const skip = document.getElementById('skip');
@@ -25,6 +28,7 @@ export function runIntro() {
     skip.classList.add('hidden');
     splash.classList.add('hidden');
     ui.classList.remove('hidden');
+    revealed();
   }
 
   function play() {
@@ -59,4 +63,5 @@ export function runIntro() {
   domeBtn.addEventListener('click', play);
   skip.addEventListener('click', reveal);
   video.addEventListener('click', reveal);
+  return done$;
 }
