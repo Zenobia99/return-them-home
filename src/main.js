@@ -80,12 +80,17 @@ async function init() {
       addOpenStreetMap(viewer);
     }
     try {
-      viewer.scene.setTerrain(
-        Cesium.Terrain.fromWorldTerrain({
-          requestVertexNormals: true,
-          requestWaterMask: true,
-        })
-      );
+      const terrain = Cesium.Terrain.fromWorldTerrain({
+        requestVertexNormals: true,
+        requestWaterMask: true,
+      });
+      // A rejected token fails terrain asynchronously and leaves the globe
+      // blank; drop back to the plain ellipsoid so the earth still shows.
+      terrain.errorEvent.addEventListener((err) => {
+        console.warn('[return-them-home] world terrain failed:', err);
+        viewer.scene.terrainProvider = new Cesium.EllipsoidTerrainProvider();
+      });
+      viewer.scene.setTerrain(terrain);
     } catch (e) {
       console.warn('[return-them-home] world terrain failed:', e);
     }
@@ -120,14 +125,24 @@ async function init() {
 
   // Sample the actual surface height at the museum (London sits ~50m up in
   // ellipsoidal height due to the geoid; a fixed offset would bury the pile).
-  let pileBase = 60;
+  let pileBase = null;
+  const carto = Cesium.Cartographic.fromDegrees(MUSEUM.lon, MUSEUM.lat);
   if (viewer.scene.sampleHeightSupported) {
     try {
-      const carto = Cesium.Cartographic.fromDegrees(MUSEUM.lon, MUSEUM.lat);
       const [sampled] = await viewer.scene.sampleHeightMostDetailed([carto]);
       if (sampled && isFinite(sampled.height)) pileBase = sampled.height - 3;
     } catch (e) {
       console.warn('[return-them-home] surface height sample failed:', e);
+    }
+  }
+  // No 3D buildings (no/invalid token): sit the pile on the terrain itself,
+  // which is 0 on the plain ellipsoid, rather than hovering at a guessed 60m.
+  if (pileBase === null) {
+    try {
+      const [t] = await Cesium.sampleTerrainMostDetailed(viewer.terrainProvider, [carto.clone()]);
+      pileBase = isFinite(t.height) ? t.height : 0;
+    } catch (e) {
+      pileBase = 0;
     }
   }
 
