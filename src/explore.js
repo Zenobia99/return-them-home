@@ -53,6 +53,8 @@ export function initExplore(viewer, artifacts, discList, discs) {
 
   const { panel, grid, panelTitle, panelCount } = buildPanel();
   const card = buildCard();
+  ignoreGhostClicks(panel);
+  ignoreGhostClicks(card.root);
 
   function openCountry(g) {
     panelTitle.textContent = g.name;
@@ -236,6 +238,22 @@ export function initExplore(viewer, artifacts, discList, discs) {
   }
 
   return { groups, openCountry, closeUI };
+}
+
+// On touch screens Cesium reports a tap at pointerup, then the browser sends
+// its own click, which lands on whatever has just opened under the finger.
+// Only accept clicks whose press also began inside the element.
+// (Keyboard clicks have detail 0 and always pass.)
+function ignoreGhostClicks(el) {
+  let pressedInside = false;
+  document.addEventListener('pointerdown', (e) => {
+    pressedInside = el.contains(e.target);
+  }, true);
+  el.addEventListener('click', (e) => {
+    if (e.detail === 0 || pressedInside) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
 }
 
 // ---- DOM builders ------------------------------------------------------

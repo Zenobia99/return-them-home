@@ -375,3 +375,36 @@ html, body {
   padding: 8px 14px;
   cursor: pointer;
 }
+
+/* ---- Phones ---- */
+/* Upright: camera buttons become one row under the title and main buttons. */
+@media (max-width: 600px) {
+  #ui { left: 16px; right: 16px; bottom: 76px; max-width: none; }
+  #ui .tagline { display: none; } /* it collides with the country names */
+  #cam-controls {
+    left: 16px; right: 16px; bottom: 20px;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  #cam-controls button { width: 100%; }
+  #cam-controls button.wide { grid-column: auto; }
+  #country-panel, #detail-card {
+    left: 12px; right: 12px; top: 12px;
+    width: auto;
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+/* Sideways: use the full height, and put the card's picture beside its text. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #country-panel, #detail-card { top: 10px; max-height: calc(100dvh - 20px); }
+  #country-panel { left: 12px; }
+  #detail-card {
+    right: 12px;
+    width: min(560px, calc(100vw - 24px));
+    height: calc(100dvh - 20px);
+    flex-direction: row;
+  }
+  #detail-card .dc-img { width: 45%; height: 100%; flex: none; }
+  #detail-card .dc-body { flex: 1; padding-right: 48px; }
+}

@@ -51,7 +51,8 @@ export function runIntro() {
     const iw = 1280, ih = 720, ix = 620, iy = 132;
     const s = Math.max(innerWidth / iw, innerHeight / ih);
     domeBtn.style.left = innerWidth / 2 + (ix - iw / 2) * s + 'px';
-    domeBtn.style.top = innerHeight / 2 + (iy - ih / 2) * s + 'px';
+    // Never let it run off the top on short screens (phones held sideways).
+    domeBtn.style.top = Math.max(70, innerHeight / 2 + (iy - ih / 2) * s) + 'px';
   }
   placeDomeBtn();
   addEventListener('resize', placeDomeBtn);
