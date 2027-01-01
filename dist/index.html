@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/return-them-home/cesium/Widgets/widgets.css">
+  <script src="/return-them-home/cesium/Cesium.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Defence-in-depth: scripts only from this origin; network limited to the
+       providers the app actually uses (Cesium ion, Google 3D Tiles, OSM
+       fallback, British Museum media). If a new imagery/terrain source is
+       added, its host must be added to connect-src and img-src here. -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://api.cesium.com https://assets.ion.cesium.com https://tile.googleapis.com https://tile.openstreetmap.org https://media.britishmuseum.org; connect-src 'self' data: blob: https://api.cesium.com https://assets.ion.cesium.com https://tile.googleapis.com https://tile.openstreetmap.org; object-src 'none'; base-uri 'none'"
+  />
+  <title>Return Them Home</title>
+  <meta name="description"
+    content="A cinematic experience: the real British Museum at Bloomsbury, then 5,000 object photographs streaming home along arcs to 88 nations." />
+  <script type="module" crossorigin src="/return-them-home/assets/index-CsG5spJZ.js"></script>
+  <link rel="stylesheet" crossorigin href="/return-them-home/assets/index-CXqnKf0-.css">
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <div id="ui">
+    <h1>Return Them Home</h1>
+    <p class="tagline">5,000 British Museum objects, piled in Bloomsbury — sent home.</p>
+    <div class="controls">
+      <button id="btn-return" class="primary">Return them home</button>
+      <button id="btn-taken">Timeline Back</button>
+    </div>
+  </div>
+
+  <!-- Detonation intro (fresh page loads only): splash still + dome button,
+       then the 5s explosion video, then the 3D experience underneath. -->
+  <div id="splash">
+    <div class="scrim"></div>
+    <button id="domeBtn" class="dome-btn">
+      <span class="ring">&#127963;</span>
+      <span class="lbl">Press Button To Release</span>
+    </button>
+  </div>
+  <video id="intro-video" class="hidden" playsinline preload="auto"></video>
+  <button id="skip" class="hidden">Skip</button>
+
+</body>
+</html>
