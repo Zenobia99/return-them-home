@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cesium → Spirula Studio Orbit Capture</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0d1117;
+        color: #e6edf3;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      #cesiumContainer {
+        width: 100%;
+        height: 100%;
+      }
+      /* Hide Cesium credit bar during clean dataset capture */
+      .cesium-widget-credits {
+        display: none !important;
+      }
+      #panel {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        width: 310px;
+        background: rgba(13, 17, 23, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        padding: 14px;
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        font-size: 13px;
+      }
+      #panel h2 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 11px;
+        color: #9da7b3;
+      }
+      input {
+        background: #161b22;
+        color: #e6edf3;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        padding: 5px 7px;
+        font-size: 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      button {
+        flex: 1;
+        padding: 8px 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #btnPreview {
+        background: #30363d;
+        color: #e6edf3;
+      }
+      #btnCapture {
+        background: #238636;
+        color: #ffffff;
+      }
+      #btnCapture:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      #status {
+        margin-top: 10px;
+        padding: 8px;
+        background: #161b22;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cesiumContainer"></div>
+    <div id="panel">
+      <h2>Cesium → Spirula Capture</h2>
+      <div class="row">
+        <label>Session Name
+          <input id="session" type="text" value="british_museum" />
+        </label>
+        <label>Radius (m)
+          <input id="radius" type="number" value="220" step="10" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Latitude
+          <input id="lat" type="number" value="51.51945" step="0.0001" />
+        </label>
+        <label>Longitude
+          <input id="lon" type="number" value="-0.12695" step="0.0001" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Target Height (m)
+          <input id="height" type="number" value="65" step="5" />
+        </label>
+        <label>Views / Ring
+          <input id="viewsPerRing" type="number" value="24" min="6" max="120" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Pitches (deg, csv)
+          <input id="pitches" type="text" value="-25,-45,-65" />
+        </label>
+        <label>Max Wait / Frame (ms)
+          <input id="maxWait" type="number" value="4000" step="500" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="btnPreview">Frame Target</button>
+        <button id="btnCapture">Start Orbit Capture</button>
+      </div>
+      <div id="status">Initializing Cesium...</div>
+    </div>
+    <script type="module" src="/src/capture.js"></script>
+  </body>
+</html>
